@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cricket AI</title>
+</head>
+<body style="background:black;color:white;text-align:center;">
+
+<h2>🏏 Cricket AI (Live Website)</h2>
+
+<input id="runs" placeholder="Enter Runs"><br><br>
+<input id="overs" placeholder="Enter Overs"><br><br>
+
+<button onclick="predict()">Predict</button>
+
+<p id="result"></p>
+
+<script>
+function predict() {
+    let runs = document.getElementById("runs").value;
+    let overs = document.getElementById("overs").value;
+
+    let runRate = runs / overs;
+    let prediction = Math.round(runRate * 10);
+    let winChance = Math.min(100, Math.round(runRate * 15));
+
+    document.getElementById("result").innerText =
+    "Prediction: " + prediction +
+    "\nWin Chance: " + winChance + "%";
+}
+</script>
+
+</body>
+</html>
